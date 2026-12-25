@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/x-icon" href="icon.webp" />
-  <title> 🛒هايبر ماركت ابو قمير</title>
+  <title>هايبر ماركت ابوقمير </title>
+  <link rel="icon" type="image/png" href="icon.webp" />
   <meta name="theme-color" content="#0f172a" />
   <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.9/html5-qrcode.min.js"></script>
   <style>
@@ -298,7 +298,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>🛒هايبر ماركت ابو قمير</h1>
+      <h1>🛒هايبر ماركت ابوقمير </h1>
       <div class="stats">
         <span>مبيعات اليوم: <strong id="todaySales">0.00</strong></span>
         <span>مبيعات الشهر: <strong id="monthSales">0.00</strong></span>
@@ -399,6 +399,7 @@
             <input id="importCsvInput" type="file" accept=".csv" hidden />
           </label>
           <button id="exportSalesBtn" type="button" class="warn">📊 تصدير المبيعات CSV</button>
+          <button id="clearSalesBtn" type="button" class="danger">🗑️ مسح سجل الفواتير</button>
         </div>
       </div>
 
@@ -933,6 +934,18 @@
 
     document.getElementById("printBtn").addEventListener("click", () => {
       window.print();
+    });
+
+    document.getElementById("clearSalesBtn").addEventListener("click", () => {
+      if (sales.length === 0) {
+        setMessage("سجل الفواتير فارغ بالفعل.");
+        return;
+      }
+      sales = [];
+      persistAll();
+      renderStats();
+      renderSalesHistory();
+      setMessage("تم مسح سجل الفواتير بنجاح.");
     });
 
     document.getElementById("exportOwnerTxtBtn").addEventListener("click", () => {
