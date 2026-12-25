@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هايبر ماركت ابو قمير</title>
+  <title>هايبر ماركت ابو قمير </title>
   <link rel="icon" type="image/png" href="icon.webp" />
   <meta name="theme-color" content="#0f172a" />
   <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.9/html5-qrcode.min.js"></script>
@@ -38,6 +38,76 @@
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
+    }
+
+    #loginScreen {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 18px;
+    }
+
+    .login-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+
+    .login-card p {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .login-field {
+      margin-bottom: 12px;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-left: 42px;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      left: 6px;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 6px;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .toggle-pass-btn:hover {
+      color: var(--text);
+    }
+
+    .login-err {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--danger);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    #appContent {
+      display: none;
     }
 
     header {
@@ -132,6 +202,7 @@
       color: #fff;
       background: var(--secondary);
       white-space: nowrap;
+      text-align: center;
     }
 
     button.primary {
@@ -254,6 +325,7 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      text-align: center;
     }
 
     .quick-list {
@@ -282,13 +354,25 @@
       text-decoration: underline;
     }
 
+    @media (max-width: 600px) {
+      .card .row > button,
+      .card .row > label.file-input-label {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+      .card .row > button.mini {
+        width: auto;
+        flex: 0 0 auto;
+      }
+    }
+
     @media print {
       body {
         background: #fff;
         color: #000;
         padding: 0;
       }
-      header, .no-print {
+      header, .no-print, #loginScreen {
         display: none !important;
       }
       .card {
@@ -302,9 +386,27 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <div id="loginScreen">
+    <form id="loginForm" class="login-card">
+      <h1>🔐 تسجيل الدخول للنظام</h1>
+      <p>أدخل اسم المستخدم وكلمة السر للمتابعة</p>
+      <div class="login-field">
+        <input id="loginUser" type="text" placeholder="اسم المستخدم" autocomplete="username" required />
+      </div>
+      <div class="login-field">
+        <div class="password-wrap">
+          <input id="loginPass" type="password" placeholder="كلمة السر" autocomplete="current-password" required />
+          <button type="button" id="togglePassBtn" class="toggle-pass-btn" aria-label="إظهار أو إخفاء كلمة السر">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="primary" style="width: 100%;">دخول</button>
+      <div id="loginError" class="login-err"></div>
+    </form>
+  </div>
+
+  <div id="appContent" class="container">
     <header>
-      <h1>🛒 هايبر ماركت ابو قمير</h1>
+      <h1>🛒 POS هايبر ماركت ابو قمير</h1>
       <div class="stats">
         <span>مبيعات اليوم: <strong id="todaySales">0.00</strong></span>
         <span>مبيعات الشهر: <strong id="monthSales">0.00</strong></span>
@@ -322,9 +424,14 @@
         <div class="row">
           <button type="button" id="startCamBtn" class="primary">📷 تشغيل كاميرا الباركود</button>
           <button type="button" id="stopCamBtn" class="danger" style="display:none;">⏹️ إيقاف الكاميرا</button>
+          <label class="file-input-label">
+            🖼️ باركود من صورة
+            <input id="scanImageInput" type="file" accept="image/*" hidden />
+          </label>
           <input id="searchInput" type="text" placeholder="ابحث باسم المنتج أو الباركود..." autocomplete="off" />
         </div>
         <div id="cameraBox"></div>
+        <div id="fileScanTempBox" style="display:none;"></div>
         <div id="statusMsg" class="msg"></div>
         <div class="table-wrap quick-list">
           <table>
@@ -385,6 +492,10 @@
             <input id="prodBarcode" type="text" placeholder="الباركود (اكتب أو امسح بالكاميرا)" required />
             <button type="button" id="scanProdCamBtn">📷 مسح للكتالوج</button>
             <button type="button" id="stopProdCamBtn" class="danger" style="display:none;">⏹️ إيقاف</button>
+            <label class="file-input-label">
+              🖼️ باركود من صورة
+              <input id="prodScanImageInput" type="file" accept="image/*" hidden />
+            </label>
           </div>
           <div class="row">
             <input id="prodName" type="text" placeholder="اسم المنتج" required />
@@ -446,13 +557,76 @@
 
     <footer class="site-footer no-print">
       صمم من خلال عبدالرحمن جالي —
-      <a href="https://github.com/abdohelgalyelhazzen-arch" target="_blank" rel="noopener noreferrer">
-        GitHub Profile
+      <a href="https://wa.me/201043529166" target="_blank" rel="noopener noreferrer">
+        تواصل عبر واتساب
       </a>
     </footer>
   </div>
 
   <script>
+    const hypermarketName = window.prompt("اكتب اسم الهايبر:", document.title);
+
+    if (hypermarketName && hypermarketName.trim()) {
+      const name = hypermarketName.trim();
+      document.title = name;
+      document.querySelector("h1").textContent = name;
+    }
+
+    const AUTH_CREDENTIALS = [
+      {
+        username: "Abdoh",
+        password: "!@0011223344@!Abdoh"
+      },
+      {
+        username: "ali",
+        password: "ali01234"
+      }
+    ];
+
+    const loginScreen = document.getElementById("loginScreen");
+    const appContent = document.getElementById("appContent");
+    const loginForm = document.getElementById("loginForm");
+    const loginUserInput = document.getElementById("loginUser");
+    const loginPassInput = document.getElementById("loginPass");
+    const togglePassBtn = document.getElementById("togglePassBtn");
+    const loginErrorEl = document.getElementById("loginError");
+
+    function lockSession() {
+      loginPassInput.value = "";
+      loginPassInput.type = "password";
+      togglePassBtn.textContent = "👁️";
+      loginErrorEl.textContent = "";
+      appContent.style.display = "none";
+      loginScreen.style.display = "flex";
+    }
+
+    togglePassBtn.addEventListener("click", () => {
+      const isHidden = loginPassInput.type === "password";
+      loginPassInput.type = isHidden ? "text" : "password";
+      togglePassBtn.textContent = isHidden ? "🙈" : "👁️";
+      loginPassInput.focus();
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = loginUserInput.value.trim();
+      const pass = loginPassInput.value;
+
+      const validLogin = AUTH_CREDENTIALS.some(
+        account => user === account.username && pass === account.password
+      );
+
+      if (validLogin) {
+        loginErrorEl.textContent = "";
+        loginPassInput.value = "";
+        loginScreen.style.display = "none";
+        appContent.style.display = "block";
+        barcodeInput.focus();
+      } else {
+        loginErrorEl.textContent = "اسم المستخدم أو كلمة السر غير صحيحة.";
+      }
+    });
+
     const STORAGE_KEYS = {
       products: "pos_frontend_products_v2",
       sales: "pos_frontend_sales_v2"
@@ -482,6 +656,8 @@
 
     const scanForm = document.getElementById("scanForm");
     const barcodeInput = document.getElementById("barcodeInput");
+    const scanImageInput = document.getElementById("scanImageInput");
+    const prodScanImageInput = document.getElementById("prodScanImageInput");
     const searchInput = document.getElementById("searchInput");
     const searchResultsBody = document.getElementById("searchResultsBody");
     const statusMsg = document.getElementById("statusMsg");
@@ -742,6 +918,65 @@
       }
     };
 
+    async function readBarcodeFromImageFile(file) {
+      if (typeof Html5Qrcode === "undefined") {
+        setMessage("تعذر تحميل مكتبة القراءة، تحقق من الاتصال بالإنترنت.", true);
+        return null;
+      }
+      const tempScanner = new Html5Qrcode("fileScanTempBox");
+      try {
+        const decodedText = await tempScanner.scanFile(file, true);
+        return String(decodedText || "").trim();
+      } finally {
+        try {
+          await tempScanner.clear();
+        } catch (e) {}
+      }
+    }
+
+    scanImageInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      try {
+        const code = await readBarcodeFromImageFile(file);
+        if (code) {
+          window.addByBarcode(code);
+        } else {
+          playScanBeep(true);
+          setMessage("لم يتم العثور على باركود واضح في الصورة.", true);
+        }
+      } catch (err) {
+        playScanBeep(true);
+        setMessage("تعذر قراءة الباركود من الصورة؛ جرّب صورة أوضح.", true);
+      }
+
+      e.target.value = "";
+    });
+
+    prodScanImageInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      try {
+        const code = await readBarcodeFromImageFile(file);
+        if (code) {
+          playScanBeep(false);
+          prodBarcodeInput.value = code;
+          setMessage(`تم التقاط الباركود (${code}) لخانة المنتج. اكتب الاسم والسعر.`);
+          prodNameInput.focus();
+        } else {
+          playScanBeep(true);
+          setMessage("لم يتم العثور على باركود واضح في الصورة.", true);
+        }
+      } catch (err) {
+        playScanBeep(true);
+        setMessage("تعذر قراءة الباركود من الصورة؛ جرّب صورة أوضح.", true);
+      }
+
+      e.target.value = "";
+    });
+
     async function startCameraScanner() {
       if (typeof Html5Qrcode === "undefined") {
         setMessage("تعذر تحميل مكتبة الكاميرا، تحقق من الاتصال بالإنترنت.", true);
@@ -850,6 +1085,20 @@
     stopCamBtn.addEventListener("click", stopCameraScanner);
     scanProdCamBtn.addEventListener("click", startCatalogCameraScanner);
     stopProdCamBtn.addEventListener("click", stopCatalogCameraScanner);
+
+    window.addEventListener("pagehide", () => {
+      stopCameraScanner();
+      stopCatalogCameraScanner();
+      lockSession();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && appContent.style.display === "block") {
+        stopCameraScanner();
+        stopCatalogCameraScanner();
+        lockSession();
+      }
+    });
 
     window.changeQty = function (index, delta) {
       const item = cart[index];
