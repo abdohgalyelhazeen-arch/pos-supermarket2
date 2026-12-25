@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هايبر ماركت ابوقمير </title>
+  <title>هايبر ماركت ابو قمير</title>
   <link rel="icon" type="image/png" href="icon.webp" />
   <meta name="theme-color" content="#0f172a" />
   <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.9/html5-qrcode.min.js"></script>
@@ -55,6 +55,7 @@
     header h1 {
       margin: 0;
       font-size: 1.28rem;
+      text-align: center;
     }
 
     .stats {
@@ -71,6 +72,7 @@
       padding: 8px 12px;
       border-radius: 8px;
       color: var(--text);
+      text-align: center;
     }
 
     .stack {
@@ -91,6 +93,9 @@
     .card h2 {
       margin: 0 0 12px;
       font-size: 1.08rem;
+      line-height: 1.4;
+      text-align: center;
+      word-break: break-word;
     }
 
     .row {
@@ -171,13 +176,13 @@
 
     table {
       width: 100%;
+      min-width: 540px;
       border-collapse: collapse;
       font-size: 0.88rem;
-      table-layout: fixed;
     }
 
     th, td {
-      padding: 9px 8px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       text-align: right;
       vertical-align: middle;
@@ -235,6 +240,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       min-height: 20px;
+      text-align: center;
       overflow-wrap: anywhere;
     }
 
@@ -298,7 +304,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>🛒هايبر ماركت ابوقمير </h1>
+      <h1>🛒 هايبر ماركت ابو قمير</h1>
       <div class="stats">
         <span>مبيعات اليوم: <strong id="todaySales">0.00</strong></span>
         <span>مبيعات الشهر: <strong id="monthSales">0.00</strong></span>
@@ -324,10 +330,10 @@
           <table>
             <thead>
               <tr>
-                <th style="width: 26%;">الباركود</th>
-                <th style="width: 38%;">المنتج</th>
-                <th style="width: 18%;">السعر</th>
-                <th style="width: 18%;">إضافة</th>
+                <th>الباركود</th>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>إضافة</th>
               </tr>
             </thead>
             <tbody id="searchResultsBody"></tbody>
@@ -341,11 +347,11 @@
           <table>
             <thead>
               <tr>
-                <th style="width: 34%;">المنتج</th>
-                <th style="width: 16%;">السعر</th>
-                <th style="width: 22%;">الكمية</th>
-                <th style="width: 16%;">الإجمالي</th>
-                <th class="no-print" style="width: 12%;">حذف</th>
+                <th>المنتج</th>
+                <th>السعر</th>
+                <th>الكمية</th>
+                <th>الإجمالي</th>
+                <th class="no-print">حذف</th>
               </tr>
             </thead>
             <tbody id="cartBody"></tbody>
@@ -409,10 +415,10 @@
           <table>
             <thead>
               <tr>
-                <th style="width: 26%;">الباركود</th>
-                <th style="width: 34%;">الاسم</th>
-                <th style="width: 16%;">السعر</th>
-                <th style="width: 24%;">إجراءات</th>
+                <th>الباركود</th>
+                <th>الاسم</th>
+                <th>السعر</th>
+                <th>إجراءات</th>
               </tr>
             </thead>
             <tbody id="productsBody"></tbody>
@@ -426,10 +432,10 @@
           <table>
             <thead>
               <tr>
-                <th style="width: 24%;">التاريخ والوقت</th>
-                <th style="width: 14%;">عدد الأصناف</th>
-                <th style="width: 16%;">الإجمالي</th>
-                <th style="width: 46%;">تفاصيل الأصناف</th>
+                <th>التاريخ والوقت</th>
+                <th>عدد الأصناف</th>
+                <th>الإجمالي</th>
+                <th>تفاصيل الأصناف</th>
               </tr>
             </thead>
             <tbody id="salesHistoryBody"></tbody>
