@@ -57,7 +57,6 @@
       margin: 0 auto;
     }
 
-    /* شاشة الدخول */
     #loginScreen {
       min-height: 88vh;
       display: flex;
@@ -133,7 +132,6 @@
       display: none;
     }
 
-    /* الترويسة */
     header {
       display: flex;
       flex-direction: column;
@@ -173,13 +171,11 @@
     }
 
     .stats > span strong {
-      color: var(--text);
+      color: #4ade80;
       font-size: 1.18rem;
       font-variant-numeric: tabular-nums;
-      color: #4ade80;
     }
 
-    /* شريط التنقل */
     .main-nav {
       display: flex;
       flex-wrap: wrap;
@@ -240,6 +236,10 @@
 
     .stack > .card {
       margin-bottom: 0;
+    }
+
+    #sales-cart {
+      scroll-margin-top: 16px;
     }
 
     .card h2 {
@@ -566,47 +566,6 @@
       display: none !important;
     }
 
-    body[data-page="products"] #sales-scan,
-    body[data-page="products"] #sales-cart,
-    body[data-page="products"] #invoices-history,
-    body[data-page="products"] #profits-dashboard,
-    body[data-page="products"] #inventory-dashboard,
-    body[data-page="products"] #invoices-tools,
-    body[data-page="products"] #invoices-returns {
-      display: none !important;
-    }
-
-    body[data-page="invoices"] #sales-scan,
-    body[data-page="invoices"] #sales-cart,
-    body[data-page="invoices"] #products-form,
-    body[data-page="invoices"] #products-catalog,
-    body[data-page="invoices"] #profits-dashboard,
-    body[data-page="invoices"] #inventory-dashboard {
-      display: none !important;
-    }
-
-    body[data-page="inventory"] #sales-scan,
-    body[data-page="inventory"] #sales-cart,
-    body[data-page="inventory"] #products-form,
-    body[data-page="inventory"] #products-catalog,
-    body[data-page="inventory"] #invoices-history,
-    body[data-page="inventory"] #profits-dashboard,
-    body[data-page="inventory"] #invoices-tools,
-    body[data-page="inventory"] #invoices-returns {
-      display: none !important;
-    }
-
-    body[data-page="profits"] #sales-scan,
-    body[data-page="profits"] #sales-cart,
-    body[data-page="profits"] #products-form,
-    body[data-page="profits"] #products-catalog,
-    body[data-page="profits"] #invoices-history,
-    body[data-page="profits"] #inventory-dashboard,
-    body[data-page="profits"] #invoices-tools,
-    body[data-page="profits"] #invoices-returns {
-      display: none !important;
-    }
-
     @media (max-width: 600px) {
       body {
         padding: 12px 10px 28px;
@@ -864,7 +823,6 @@
 <div class="form-grid"><input id="customerName" placeholder="اسم العميل"/><input id="customerPhone" placeholder="رقم الهاتف"/><input id="customerBalance" min="0" placeholder="رصيد مديونية افتتاحي" step="0.01" type="number"/></div>
 <button class="primary" id="addCustomerBtn" type="button">إضافة العميل</button>
 <div class="table-wrap"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>الرصيد المستحق</th></tr></thead><tbody id="customersBody"></tbody></table></div>
-<p class="section-note">تسجيل المبيعات الآجلة وسداد الديون التفصيلي يحتاج ربط العميل بكل فاتورة؛ هذا الإصدار يسجل أرصدة العملاء محليًا.</p>
 </div>
 <div class="card no-print removed-module">
 <h2>🏭 الموردون والمشتريات</h2>
@@ -889,17 +847,14 @@
 <h2>💾 النسخ الاحتياطي والاستعادة</h2>
 <button class="primary" id="backupBtn" type="button">تنزيل نسخة احتياطية كاملة</button>
 <label class="file-input-label">استعادة نسخة احتياطية<input accept=".json,application/json" hidden="" id="restoreInput" type="file"/></label>
-<p class="section-note">احتفظ بنسخة دورية خارج الجهاز. الاستعادة تستبدل البيانات المحلية الحالية.</p>
 </div>
 <div class="card no-print removed-module">
 <h2>🔐 الموظفون والصلاحيات (وضع محلي تجريبي)</h2>
 <div class="form-grid"><input id="staffName" placeholder="اسم الموظف"/><select id="staffRole"><option value="cashier">كاشير</option><option value="manager">مدير</option></select></div>
 <button id="addStaffBtn" type="button">إضافة سجل موظف</button><div class="section-note" id="staffList"></div>
-<p class="section-note danger-text">تنبيه: الأدوار هنا تنظيمية داخل المتصفح فقط وليست حماية أمنية. لا تضع كلمات مرور حقيقية في HTML؛ الحماية الفعلية تتطلب Backend وتخزين كلمات المرور بشكل آمن.</p>
 </div>
 <div class="card no-print removed-module">
 <h2>🌐 مزامنة عدة أجهزة</h2>
-<p class="section-note">الموقع الحالي يخزن البيانات في localStorage على نفس المتصفح والجهاز. المزامنة بين أجهزة تحتاج API وقاعدة بيانات مستضافة وحسابات دخول آمنة.</p>
 <input id="syncEndpoint" placeholder="رابط API بعد تجهيز الخادم (مثال: https://your-domain.com/api)"/>
 <button id="saveSyncEndpoint" type="button">حفظ رابط الخادم على هذا الجهاز</button><div class="section-note" id="syncStatus"></div>
 </div>
@@ -924,11 +879,11 @@
     const AUTH_CREDENTIALS = [
       {
         username: "Admin",
-        password: "Abdohgaly12345@"
+        password: "!@0011223344@!Abdoh"
       },
       {
         username: "ali",
-        password: "Ahmed12345@"
+        password: "!@Ali@!1234"
       }
     ];
 
@@ -972,7 +927,7 @@
         loginPassInput.value = "";
         sessionStorage.setItem(AUTH_SESSION_KEY, "active");
         showApplication();
-        barcodeInput.focus();
+        barcodeInput.focus({ preventScroll: true });
       } else {
         loginErrorEl.textContent = "اسم المستخدم أو كلمة السر غير صحيحة.";
       }
@@ -1059,15 +1014,12 @@
         if (audioCtx.state === "suspended") {
           audioCtx.resume();
         }
-
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = isError ? "sawtooth" : "sine";
         osc.frequency.setValueAtTime(isError ? 240 : 1050, audioCtx.currentTime);
-
         gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
@@ -1114,13 +1066,11 @@
     function renderStats() {
       const today = todayKey();
       const month = monthKey();
-
       const todayBills = sales.filter((b) => b.date === today);
       const todaySum = todayBills.reduce((s, b) => s + Number(b.total), 0);
       const monthSum = sales
         .filter((b) => String(b.date || "").startsWith(month))
         .reduce((s, b) => s + Number(b.total), 0);
-
       todaySalesEl.textContent = todaySum.toFixed(2);
       monthSalesEl.textContent = monthSum.toFixed(2);
       todayBillsEl.textContent = todayBills.length;
@@ -1176,7 +1126,7 @@
       renderSearchResults();
     }
 
-    function renderCart(focusBarcode = null) {
+    function renderCart(focusBarcode = null, scrollToCart = false) {
       if (focusBarcode) {
         lastHighlightedBarcode = String(focusBarcode);
       }
@@ -1223,8 +1173,12 @@
           setTimeout(() => {
             targetRow.classList.remove("highlight-row");
           }, 1100);
+        } else if (scrollToCart) {
+          document.getElementById("sales-cart")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
         lastHighlightedBarcode = null;
+      } else if (scrollToCart) {
+        document.getElementById("sales-cart")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
@@ -1233,7 +1187,6 @@
         salesHistoryBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#94a3b8;">لا توجد فواتير مسجلة بعد</td></tr>`;
         return;
       }
-
       const recent = [...sales].reverse().slice(0, 15);
       salesHistoryBody.innerHTML = recent
         .map((bill) => {
@@ -1277,9 +1230,12 @@
 
       playScanBeep(false);
       setMessage(`تمت إضافة: ${product.name} (الكمية الآن: ${existing ? existing.qty : 1})`);
-      renderCart(clean);
+      renderCart(clean, true);
+
       if (!isCameraRunning) {
-        barcodeInput.focus();
+        try {
+          barcodeInput.focus({ preventScroll: true });
+        } catch (e) {}
       }
     };
 
@@ -1302,7 +1258,6 @@
     scanImageInput.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-
       try {
         const code = await readBarcodeFromImageFile(file);
         if (code) {
@@ -1315,14 +1270,12 @@
         playScanBeep(true);
         setMessage("تعذر قراءة الباركود من الصورة؛ جرّب صورة أوضح.", true);
       }
-
       e.target.value = "";
     });
 
     prodScanImageInput.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-
       try {
         const code = await readBarcodeFromImageFile(file);
         if (code) {
@@ -1338,7 +1291,6 @@
         playScanBeep(true);
         setMessage("تعذر قراءة الباركود من الصورة؛ جرّب صورة أوضح.", true);
       }
-
       e.target.value = "";
     });
 
@@ -1348,10 +1300,7 @@
         return;
       }
       if (isCameraRunning) return;
-
-      if (isCatalogCameraRunning) {
-        await stopCatalogCameraScanner();
-      }
+      if (isCatalogCameraRunning) await stopCatalogCameraScanner();
 
       cameraBox.style.display = "block";
       html5QrCode = html5QrCode || new Html5Qrcode("cameraBox");
@@ -1364,9 +1313,7 @@
             const code = String(decodedText || "").trim();
             const now = Date.now();
             if (!code) return;
-            if (code === lastScannedCode && now - lastScannedAt < 1500) {
-              return;
-            }
+            if (code === lastScannedCode && now - lastScannedAt < 1500) return;
             lastScannedCode = code;
             lastScannedAt = now;
             window.addByBarcode(code);
@@ -1401,10 +1348,7 @@
         return;
       }
       if (isCatalogCameraRunning) return;
-
-      if (isCameraRunning) {
-        await stopCameraScanner();
-      }
+      if (isCameraRunning) await stopCameraScanner();
 
       catalogCameraBox.style.display = "block";
       catalogQrCode = catalogQrCode || new Html5Qrcode("catalogCameraBox");
@@ -1460,9 +1404,7 @@
       const item = cart[index];
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        cart.splice(index, 1);
-      }
+      if (item.qty <= 0) cart.splice(index, 1);
       renderCart();
     };
 
@@ -1551,7 +1493,9 @@
       renderEnhancements();
       setMessage(`✅ تم إتمام البيع وتسجيل الفاتورة. الإجمالي: ${total.toFixed(2)}`);
       if (!isCameraRunning) {
-        barcodeInput.focus();
+        try {
+          barcodeInput.focus({ preventScroll: true });
+        } catch (e) {}
       }
     });
 
@@ -1561,7 +1505,9 @@
       renderCart();
       setMessage("تم بدء فاتورة جديدة.");
       if (!isCameraRunning) {
-        barcodeInput.focus();
+        try {
+          barcodeInput.focus({ preventScroll: true });
+        } catch (e) {}
       }
     });
 
@@ -1598,24 +1544,8 @@
         `مبيعات اليوم (${today}): ${todaySum.toFixed(2)}`,
         `عدد فواتير اليوم: ${todayBillsList.length}`,
         `مبيعات الشهر (${month}): ${monthSum.toFixed(2)}`,
-        `إجمالي الفواتير المسجلة: ${sales.length}`,
-        "------------------------------------------",
-        "تفاصيل فواتير اليوم:",
-        "------------------------------------------"
+        `إجمالي الفواتير المسجلة: ${sales.length}`
       ];
-
-      if (todayBillsList.length === 0) {
-        lines.push("لا توجد فواتير مسجلة اليوم.");
-      } else {
-        todayBillsList.forEach((bill, idx) => {
-          lines.push(`فاتورة #${idx + 1} (${bill.time || ""}) - الإجمالي: ${Number(bill.total).toFixed(2)}`);
-          (bill.items || []).forEach((item) => {
-            const lineTotal = Number(item.price) * Number(item.qty);
-            lines.push(`   - ${item.name} | الكمية: ${item.qty} | السعر: ${Number(item.price).toFixed(2)} | الإجمالي: ${lineTotal.toFixed(2)}`);
-          });
-          lines.push("------------------------------------------");
-        });
-      }
 
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -1632,12 +1562,10 @@
       const code = prodBarcodeInput.value.trim();
       const name = prodNameInput.value.trim();
       const price = parseFloat(prodPriceInput.value);
-
       if (!code || !name || Number.isNaN(price) || price < 0) {
         setMessage("أدخل بيانات المنتج بشكل صحيح.", true);
         return;
       }
-
       const costRaw = document.getElementById("prodCost").value;
       const cost = costRaw === "" ? null : Number(costRaw);
       const stockRaw = document.getElementById("prodStock").value;
@@ -1700,15 +1628,9 @@
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
         if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            current += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
+          if (inQuotes && line[i + 1] === '"') { current += '"'; i++; } else { inQuotes = !inQuotes; }
         } else if (ch === "," && !inQuotes) {
-          result.push(current.trim());
-          current = "";
+          result.push(current.trim()); current = "";
         } else {
           current += ch;
         }
@@ -1720,13 +1642,11 @@
     document.getElementById("importCsvInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = () => {
         const text = String(reader.result || "").replace(/^\uFEFF/, "");
         const lines = text.split(/\r?\n/).filter((l) => l.trim());
         if (lines.length < 2) return;
-
         let imported = 0;
         for (let i = 1; i < lines.length; i++) {
           const cols = splitCsvLine(lines[i]);
@@ -1748,7 +1668,6 @@
             }
           }
         }
-
         persistAll();
         renderProducts();
         setMessage(`تم استيراد ${imported} منتج من ملف CSV.`);
@@ -1779,63 +1698,50 @@
         : '<tr><td colspan="3">لا يوجد عملاء مسجلون</td></tr>';
       document.getElementById("staffList").textContent = staff.map(x => `${x.name} — ${x.role === "manager" ? "مدير" : "كاشير"}`).join(" | ") || "لم تتم إضافة سجلات موظفين.";
     }
+
     document.getElementById("addCustomerBtn").addEventListener("click", () => {
       const name = document.getElementById("customerName").value.trim();
-      if (!name) { alert("اكتب اسم العميل"); return; }
-      customers.push({
-        name,
-        phone: document.getElementById("customerPhone").value.trim(),
-        balance: Math.max(0, Number(document.getElementById("customerBalance").value || 0))
-      });
-      persistAll();
-      renderEnhancements();
+      if (!name) return alert("اكتب اسم العميل");
+      customers.push({ name, phone: document.getElementById("customerPhone").value.trim(), balance: Math.max(0, Number(document.getElementById("customerBalance").value || 0)) });
+      persistAll(); renderEnhancements();
       ["customerName", "customerPhone", "customerBalance"].forEach(id => document.getElementById(id).value = "");
     });
+
     document.getElementById("addPurchaseBtn").addEventListener("click", () => {
-      const supplier = document.getElementById("supplierName").value.trim(),
-        code = document.getElementById("purchaseBarcode").value.trim(),
-        qty = Number(document.getElementById("purchaseQty").value),
-        cost = Number(document.getElementById("purchaseCost").value);
-      if (!supplier || !products[code] || !Number.isInteger(qty) || qty < 1 || !Number.isFinite(cost) || cost < 0) {
-        alert("راجع اسم المورد والباركود والكمية والتكلفة؛ يجب أن يكون المنتج موجودًا بالكتالوج.");
-        return;
-      }
+      const supplier = document.getElementById("supplierName").value.trim(), code = document.getElementById("purchaseBarcode").value.trim(), qty = Number(document.getElementById("purchaseQty").value), cost = Number(document.getElementById("purchaseCost").value);
+      if (!supplier || !products[code] || !Number.isInteger(qty) || qty < 1 || !Number.isFinite(cost) || cost < 0) return alert("راجع بيانات الشراء.");
       const item = products[code];
       item.stock = (item.stock === null || item.stock === undefined ? 0 : Number(item.stock)) + qty;
       item.cost = cost;
       purchases.push({ supplier, barcode: code, qty, cost, date: new Date().toISOString() });
-      persistAll();
-      renderProducts();
-      renderEnhancements();
+      persistAll(); renderProducts(); renderEnhancements();
       document.getElementById("purchaseMessage").textContent = `تم تسجيل شراء ${qty} من ${item.name} من المورد ${supplier}.`;
     });
+
     document.getElementById("returnBtn").addEventListener("click", () => {
       const id = document.getElementById("returnInvoiceId").value.trim();
       const bill = sales.find(x => x.id === id);
-      if (!bill) { alert("رقم الفاتورة غير موجود."); return; }
-      if (returnsLog.some(x => x.invoiceId === id)) { alert("تم إرجاع هذه الفاتورة من قبل."); return; }
+      if (!bill) return alert("رقم الفاتورة غير موجود.");
+      if (returnsLog.some(x => x.invoiceId === id)) return alert("تم إرجاع هذه الفاتورة من قبل.");
       if (!confirm(`تأكيد إرجاع الفاتورة بالكامل بقيمة ${money(bill.total)}؟`)) return;
       (bill.items || []).forEach(line => {
         const p = products[line.barcode];
         if (p && p.stock !== null && p.stock !== undefined) p.stock = Number(p.stock || 0) + Number(line.qty || 0);
       });
       returnsLog.push({ invoiceId: id, total: Number(bill.total), date: new Date().toISOString() });
-      persistAll();
-      renderProducts();
-      renderEnhancements();
-      renderStats();
+      persistAll(); renderProducts(); renderEnhancements(); renderStats();
       alert("تم تسجيل المرتجع وإعادة الكميات للمخزون.");
     });
+
     document.getElementById("backupBtn").addEventListener("click", () => {
       const backup = { version: 1, createdAt: new Date().toISOString(), storeName, products, sales, customers, staff, purchases, returnsLog };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "hypermarket-backup-" + todayKey() + ".json";
-      a.click();
+      a.href = url; a.download = "hypermarket-backup-" + todayKey() + ".json"; a.click();
       URL.revokeObjectURL(url);
     });
+
     document.getElementById("restoreInput").addEventListener("change", e => {
       const f = e.target.files?.[0];
       if (!f) return;
@@ -1845,38 +1751,32 @@
           const d = JSON.parse(String(reader.result));
           if (!d.products || !Array.isArray(d.sales)) throw new Error("invalid");
           if (!confirm("سيتم استبدال بيانات هذا الجهاز. هل تريد المتابعة؟")) return;
-          products = d.products;
-          sales = d.sales;
+          products = d.products; sales = d.sales;
           customers = Array.isArray(d.customers) ? d.customers : [];
           staff = Array.isArray(d.staff) ? d.staff : [];
           purchases = Array.isArray(d.purchases) ? d.purchases : [];
           returnsLog = Array.isArray(d.returnsLog) ? d.returnsLog : [];
-          persistAll();
-          renderProducts();
-          renderStats();
-          renderSalesHistory();
-          renderEnhancements();
+          persistAll(); renderProducts(); renderStats(); renderSalesHistory(); renderEnhancements();
           alert("تمت استعادة النسخة الاحتياطية.");
-        } catch (err) {
-          alert("ملف النسخة الاحتياطية غير صالح.");
-        }
+        } catch (err) { alert("ملف النسخة الاحتياطية غير صالح."); }
       };
       reader.readAsText(f);
       e.target.value = "";
     });
+
     document.getElementById("addStaffBtn").addEventListener("click", () => {
       const name = document.getElementById("staffName").value.trim();
       if (!name) return alert("اكتب اسم الموظف");
       staff.push({ name, role: document.getElementById("staffRole").value });
-      persistAll();
-      renderEnhancements();
-      document.getElementById("staffName").value = "";
+      persistAll(); renderEnhancements(); document.getElementById("staffName").value = "";
     });
+
     document.getElementById("saveSyncEndpoint").addEventListener("click", () => {
       const v = document.getElementById("syncEndpoint").value.trim();
       localStorage.setItem("pos_sync_endpoint", v);
-      document.getElementById("syncStatus").textContent = v ? "تم حفظ الرابط محليًا فقط. لم يتم الاتصال أو المزامنة؛ يلزم تجهيز API أولًا." : "لم يتم إدخال رابط.";
+      document.getElementById("syncStatus").textContent = v ? "تم حفظ الرابط محليًا فقط." : "لم يتم إدخال رابط.";
     });
+
     document.getElementById("invoiceSearch").addEventListener("input", e => {
       const q = e.target.value.trim().toLowerCase();
       const found = sales.filter(b => String(b.id || "").toLowerCase().includes(q) || String(b.date || "").includes(q)).slice(-10).reverse();
@@ -1884,44 +1784,39 @@
         `<div>فاتورة <b>${escapeHtml(b.id || "-")}</b> — ${escapeHtml(b.date)} — ${money(b.total)} ${returnsLog.some(r => r.invoiceId === b.id) ? "(مرتجعة)" : ""}</div>`
       ).join("") || "لا توجد نتائج.";
     });
+
     document.getElementById("exportDailyInvoicesTxtBtn").addEventListener("click", () => {
       const today = todayKey();
       const todayInvoices = sales.filter(b => b.date === today);
       const total = todayInvoices.reduce((sum, b) => sum + Number(b.total || 0), 0);
       const lines = ["تقرير فواتير اليوم - " + storeName, "التاريخ: " + today, "عدد الفواتير: " + todayInvoices.length, "=============================================="];
-      if (!todayInvoices.length) lines.push("لا توجد فواتير مسجلة اليوم.");
       todayInvoices.forEach((bill, index) => {
         lines.push("الفاتورة رقم: " + (bill.id || (index + 1)));
-        lines.push("التاريخ: " + (bill.date || today) + " | الوقت: " + (bill.time || "غير محدد"));
         (bill.items || []).forEach(item => {
           const qty = Number(item.qty || 0), price = Number(item.price || 0);
-          lines.push("الصنف: " + (item.name || "بدون اسم"));
-          lines.push("الباركود: " + (item.barcode || "-"));
-          lines.push("الكمية: " + qty + " | سعر الوحدة: " + price.toFixed(2) + " جنيه | الإجمالي: " + (qty * price).toFixed(2) + " جنيه");
+          lines.push(`الصنف: ${item.name} | الكمية: ${qty} | الإجمالي: ${(qty * price).toFixed(2)}`);
         });
-        lines.push("إجمالي الفاتورة: " + Number(bill.total || 0).toFixed(2) + " جنيه");
-        lines.push("----------------------------------------------");
       });
       lines.push("إجمالي مبيعات اليوم: " + total.toFixed(2) + " جنيه");
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "فواتير-اليوم-" + today + ".txt";
-      a.click();
+      a.href = url; a.download = "فواتير-اليوم-" + today + ".txt"; a.click();
       URL.revokeObjectURL(url);
     });
+
     const currentPage = document.body.dataset.page;
     document.querySelectorAll("[data-page-link]").forEach(link => {
       if (link.dataset.pageLink === currentPage) link.classList.add("active");
     });
+
     for (const item of Object.values(products)) {
       if (item.cost === undefined) item.cost = null;
       if (item.stock === undefined) item.stock = null;
       if (item.minStock === undefined) item.minStock = 5;
     }
-    renderEnhancements();
 
+    renderEnhancements();
     renderProducts();
     renderCart();
     renderStats();
