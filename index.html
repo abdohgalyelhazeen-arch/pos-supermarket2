@@ -462,6 +462,18 @@
       overflow-wrap: anywhere;
     }
 
+    .dup-hint {
+      margin: -4px 0 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+      display: none;
+    }
+
     .file-input-label {
       display: inline-flex;
       align-items: center;
@@ -745,6 +757,7 @@
               <input accept="image/*" hidden="" id="prodScanImageInput" type="file"/>
 </label>
 </div>
+<div class="dup-hint" id="prodDuplicateHint"></div>
 <div class="row">
 <input id="prodName" placeholder="اسم المنتج" required="" type="text"/>
 <input id="prodPrice" min="0" placeholder="سعر البيع" required="" step="0.01" type="number"/>
@@ -981,6 +994,7 @@
     const changeAmountEl = document.getElementById("changeAmount");
     const productForm = document.getElementById("productForm");
     const prodBarcodeInput = document.getElementById("prodBarcode");
+    const prodDuplicateHint = document.getElementById("prodDuplicateHint");
     const prodNameInput = document.getElementById("prodName");
     const prodPriceInput = document.getElementById("prodPrice");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
@@ -1004,6 +1018,45 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function normalizeName(name) {
+      return String(name ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function findDuplicateNameEntry(name, excludeCode = null) {
+      const normalized = normalizeName(name);
+      if (!normalized) return null;
+      return Object.entries(products).find(([code, item]) => {
+        if (excludeCode && code === excludeCode) return false;
+        return normalizeName(item.name) === normalized;
+      }) || null;
+    }
+
+    function updateDuplicateHint() {
+      const code = prodBarcodeInput.value.trim();
+      const name = prodNameInput.value.trim();
+      const isEditing = prodBarcodeInput.readOnly;
+      const warnings = [];
+
+      if (!isEditing && code && products[code]) {
+        const existing = products[code];
+        warnings.push(`الباركود (${code}) مسجل بالفعل باسم "${existing.name}" بسعر ${Number(existing.price).toFixed(2)}.`);
+      }
+
+      const dupNameEntry = findDuplicateNameEntry(name, isEditing ? code : null);
+      if (dupNameEntry) {
+        const [dupCode, dupItem] = dupNameEntry;
+        warnings.push(`اسم المنتج مطابق لمنتج موجود (${dupItem.name} - باركود ${dupCode}).`);
+      }
+
+      if (warnings.length) {
+        prodDuplicateHint.textContent = "⚠️ " + warnings.join(" ");
+        prodDuplicateHint.style.display = "block";
+      } else {
+        prodDuplicateHint.textContent = "";
+        prodDuplicateHint.style.display = "none";
+      }
     }
 
     function playScanBeep(isError = false) {
@@ -1124,6 +1177,7 @@
         )
         .join("");
       renderSearchResults();
+      updateDuplicateHint();
     }
 
     function renderCart(focusBarcode = null, scrollToCart = false) {
@@ -1281,6 +1335,7 @@
         if (code) {
           playScanBeep(false);
           prodBarcodeInput.value = code;
+          updateDuplicateHint();
           setMessage(`تم التقاط الباركود (${code}) لخانة المنتج. اكتب الاسم والسعر.`);
           prodNameInput.focus();
         } else {
@@ -1362,6 +1417,7 @@
             if (!code) return;
             playScanBeep(false);
             prodBarcodeInput.value = code;
+            updateDuplicateHint();
             setMessage(`تم التقاط الباركود (${code}) لخانة المنتج. اكتب الاسم والسعر.`);
             await stopCatalogCameraScanner();
             prodNameInput.focus();
@@ -1424,6 +1480,7 @@
       document.getElementById("prodStock").value = item.stock ?? "";
       document.getElementById("prodMinStock").value = item.minStock ?? "";
       cancelEditBtn.style.display = "inline-block";
+      updateDuplicateHint();
       prodNameInput.focus();
     };
 
@@ -1439,7 +1496,11 @@
       productForm.reset();
       prodBarcodeInput.readOnly = false;
       cancelEditBtn.style.display = "none";
+      updateDuplicateHint();
     });
+
+    prodBarcodeInput.addEventListener("input", updateDuplicateHint);
+    prodNameInput.addEventListener("input", updateDuplicateHint);
 
     paidAmountInput.addEventListener("input", updateChange);
     searchInput.addEventListener("input", renderSearchResults);
@@ -1562,10 +1623,36 @@
       const code = prodBarcodeInput.value.trim();
       const name = prodNameInput.value.trim();
       const price = parseFloat(prodPriceInput.value);
+      const isEditing = prodBarcodeInput.readOnly;
+
       if (!code || !name || Number.isNaN(price) || price < 0) {
         setMessage("أدخل بيانات المنتج بشكل صحيح.", true);
         return;
       }
+
+      if (!isEditing && products[code]) {
+        const existing = products[code];
+        const overwrite = window.confirm(
+          `الباركود (${code}) مسجل بالفعل باسم "${existing.name}" بسعر ${Number(existing.price).toFixed(2)}.\nهل تريد تحديث بياناته والكتابة فوقه؟`
+        );
+        if (!overwrite) {
+          setMessage("تم إلغاء الإضافة؛ الباركود موجود بالفعل في الكتالوج.", true);
+          return;
+        }
+      }
+
+      const dupNameEntry = findDuplicateNameEntry(name, isEditing ? code : null);
+      if (dupNameEntry) {
+        const [dupCode, dupItem] = dupNameEntry;
+        const keepBoth = window.confirm(
+          `تنبيه: يوجد منتج بنفس الاسم "${dupItem.name}" (باركود: ${dupCode}).\nهل تريد حفظ هذا المنتج رغم تشابه الاسم؟`
+        );
+        if (!keepBoth) {
+          setMessage("تم إلغاء الحفظ بسبب تشابه اسم المنتج.", true);
+          return;
+        }
+      }
+
       const costRaw = document.getElementById("prodCost").value;
       const cost = costRaw === "" ? null : Number(costRaw);
       const stockRaw = document.getElementById("prodStock").value;
@@ -1583,7 +1670,8 @@
       productForm.reset();
       prodBarcodeInput.readOnly = false;
       cancelEditBtn.style.display = "none";
-      setMessage(`تم حفظ المنتج: ${name}`);
+      updateDuplicateHint();
+      setMessage(`تم حفظ المنتج: ${name} (باركود: ${code})`);
     });
 
     function csvEscape(val) {
