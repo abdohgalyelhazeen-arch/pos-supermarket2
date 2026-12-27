@@ -403,7 +403,6 @@
     .metric{background:#0f172a;border:1px solid var(--border);border-radius:9px;padding:12px;text-align:center}
     .metric strong{display:block;font-size:1.25rem;color:var(--primary);margin-top:5px}
     .section-note{color:var(--muted);font-size:.86rem;line-height:1.7}
-    .danger-text{color:#fca5a5}
     .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:10px}
     .form-grid input,.form-grid select{min-width:0;width:100%;padding:9px;background:#0f172a;color:var(--text);border:1px solid var(--border);border-radius:8px}
     @media print{body{background:#fff!important;color:#000!important;padding:0}#appContent{display:block!important}.card{break-inside:avoid;border:none;box-shadow:none;padding:0;background:#fff;color:#000}.no-print,header .stats,.session-bar,#loginScreen{display:none!important}header{display:block!important;background:#fff!important;color:#000!important;border:0!important}table{min-width:0!important;color:#000!important}th,td{border-color:#bbb!important}}
@@ -411,8 +410,6 @@
     .main-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;justify-content:center}
     .main-nav .nav-link{display:inline-block;padding:10px 14px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);text-decoration:none;font-weight:700}
     .main-nav .nav-link:hover,.main-nav .nav-link.active{background:var(--primary);color:#052e16;border-color:var(--primary)}
-    .removed-module{display:none!important}
-    body[data-page="sales"] #products-form,body[data-page="sales"] #products-catalog,body[data-page="sales"] #invoices-history,body[data-page="sales"] #profits-dashboard,body[data-page="sales"] #inventory-dashboard,body[data-page="sales"] #invoices-tools,body[data-page="sales"] #invoices-returns{display:none!important}
     @media(max-width:600px){.main-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.main-nav .nav-link{text-align:center;padding:9px 6px}}
 </style>
 </head>
@@ -642,7 +639,7 @@
 </div>
 
 <script>
-const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+const SUPABASE_URL = "https://fdxbfewofzmdxuaodaqi.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dVwjRE0zMbNE2si3EL145A_cI_2VUQi";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -679,6 +676,8 @@ const currentRoleBadge = document.getElementById("currentRoleBadge");
 
 const scanForm = document.getElementById("scanForm");
 const barcodeInput = document.getElementById("barcodeInput");
+const scanImageInput = document.getElementById("scanImageInput");
+const prodScanImageInput = document.getElementById("prodScanImageInput");
 const searchInput = document.getElementById("searchInput");
 const searchResultsBody = document.getElementById("searchResultsBody");
 const statusMsg = document.getElementById("statusMsg");
@@ -691,6 +690,12 @@ const prodBarcodeInput = document.getElementById("prodBarcode");
 const prodNameInput = document.getElementById("prodName");
 const prodPriceInput = document.getElementById("prodPrice");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
+const scanProdCamBtn = document.getElementById("scanProdCamBtn");
+const stopProdCamBtn = document.getElementById("stopProdCamBtn");
+const catalogCameraBox = document.getElementById("catalogCameraBox");
+const startCamBtn = document.getElementById("startCamBtn");
+const stopCamBtn = document.getElementById("stopCamBtn");
+const cameraBox = document.getElementById("cameraBox");
 const productsBody = document.getElementById("productsBody");
 const prodCountEl = document.getElementById("prodCount");
 const todaySalesEl = document.getElementById("todaySales");
@@ -1005,6 +1010,124 @@ window.addByBarcode = function (code) {
   renderCart(clean);
 };
 
+async function readBarcodeFromImageFile(file) {
+  if (typeof Html5Qrcode === "undefined") {
+    setMessage("تعذر تحميل مكتبة القراءة.", true);
+    return null;
+  }
+  const tempScanner = new Html5Qrcode("fileScanTempBox");
+  try {
+    const decodedText = await tempScanner.scanFile(file, true);
+    return String(decodedText || "").trim();
+  } finally {
+    try { await tempScanner.clear(); } catch (_) {}
+  }
+}
+
+scanImageInput.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const code = await readBarcodeFromImageFile(file);
+    if (code) window.addByBarcode(code);
+    else setMessage("لم يتم العثور على باركود واضح في الصورة.", true);
+  } catch (_) {
+    setMessage("تعذر قراءة الباركود من الصورة.", true);
+  }
+  e.target.value = "";
+});
+
+prodScanImageInput.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const code = await readBarcodeFromImageFile(file);
+    if (code) {
+      prodBarcodeInput.value = code;
+      setMessage(`تم التقاط الباركود (${code}).`);
+    } else setMessage("لم يتم العثور على باركود واضح في الصورة.", true);
+  } catch (_) {
+    setMessage("تعذر قراءة الباركود من الصورة.", true);
+  }
+  e.target.value = "";
+});
+
+async function startCameraScanner() {
+  if (typeof Html5Qrcode === "undefined" || isCameraRunning) return;
+  if (isCatalogCameraRunning) await stopCatalogCameraScanner();
+  cameraBox.style.display = "block";
+  html5QrCode = html5QrCode || new Html5Qrcode("cameraBox");
+  try {
+    await html5QrCode.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 250, height: 140 } },
+      (decodedText) => {
+        const code = String(decodedText || "").trim();
+        const now = Date.now();
+        if (!code || (code === lastScannedCode && now - lastScannedAt < 1500)) return;
+        lastScannedCode = code; lastScannedAt = now;
+        window.addByBarcode(code);
+      },
+      () => {}
+    );
+    isCameraRunning = true;
+    startCamBtn.style.display = "none";
+    stopCamBtn.style.display = "inline-block";
+  } catch (_) {
+    cameraBox.style.display = "none";
+    setMessage("تعذر فتح الكاميرا؛ تأكد من HTTPS ومنح الصلاحية.", true);
+  }
+}
+
+async function stopCameraScanner() {
+  if (!html5QrCode || !isCameraRunning) return;
+  try { await html5QrCode.stop(); await html5QrCode.clear(); } catch (_) {}
+  isCameraRunning = false;
+  cameraBox.style.display = "none";
+  startCamBtn.style.display = "inline-block";
+  stopCamBtn.style.display = "none";
+}
+
+async function startCatalogCameraScanner() {
+  if (typeof Html5Qrcode === "undefined" || isCatalogCameraRunning) return;
+  if (isCameraRunning) await stopCameraScanner();
+  catalogCameraBox.style.display = "block";
+  catalogQrCode = catalogQrCode || new Html5Qrcode("catalogCameraBox");
+  try {
+    await catalogQrCode.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 250, height: 140 } },
+      async (decodedText) => {
+        const code = String(decodedText || "").trim();
+        if (!code) return;
+        prodBarcodeInput.value = code;
+        await stopCatalogCameraScanner();
+      },
+      () => {}
+    );
+    isCatalogCameraRunning = true;
+    scanProdCamBtn.style.display = "none";
+    stopProdCamBtn.style.display = "inline-block";
+  } catch (_) {
+    catalogCameraBox.style.display = "none";
+  }
+}
+
+async function stopCatalogCameraScanner() {
+  if (!catalogQrCode || !isCatalogCameraRunning) return;
+  try { await catalogQrCode.stop(); await catalogQrCode.clear(); } catch (_) {}
+  isCatalogCameraRunning = false;
+  catalogCameraBox.style.display = "none";
+  scanProdCamBtn.style.display = "inline-block";
+  stopProdCamBtn.style.display = "none";
+}
+
+startCamBtn.addEventListener("click", startCameraScanner);
+stopCamBtn.addEventListener("click", stopCameraScanner);
+scanProdCamBtn.addEventListener("click", startCatalogCameraScanner);
+stopProdCamBtn.addEventListener("click", stopCatalogCameraScanner);
+window.addEventListener("pagehide", () => { stopCameraScanner(); stopCatalogCameraScanner(); });
+
 window.changeQty = function (idx, delta) {
   const item = cart[idx];
   if (!item) return;
@@ -1128,6 +1251,14 @@ document.getElementById("exportDailyInvoicesTxtBtn").addEventListener("click", (
   const a = document.createElement("a");
   a.href = url; a.download = "فواتير-اليوم-" + today + ".txt"; a.click();
   URL.revokeObjectURL(url);
+});
+
+document.getElementById("invoiceSearch").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  const found = sales.filter(b => String(b.id || "").toLowerCase().includes(q) || String(b.date || "").includes(q)).slice(0, 10);
+  document.getElementById("invoiceSearchResult").innerHTML = found.map(b =>
+    `<div>فاتورة <b>${escapeHtml(b.id || "-")}</b> — ${escapeHtml(b.date)} — ${money(b.total)}</div>`
+  ).join("") || "لا توجد نتائج.";
 });
 
 paidAmountInput.addEventListener("input", updateChange);
